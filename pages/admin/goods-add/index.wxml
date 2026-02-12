@@ -1,0 +1,125 @@
+<view class="goods-add-page">
+  <view class="form-container">
+    <!-- 商品名称 -->
+    <view class="form-item">
+      <view class="form-label">商品名称 *</view>
+      <t-input
+        placeholder="请输入商品名称"
+        value="{{formData.title}}"
+        bind:change="onTitleInput"
+      />
+    </view>
+
+    <!-- 商品描述 -->
+    <view class="form-item">
+      <view class="form-label">商品描述</view>
+      <t-textarea
+        placeholder="请输入商品描述"
+        value="{{formData.desc}}"
+        bind:change="onDescInput"
+        maxlength="500"
+      />
+    </view>
+
+    <!-- 进价 -->
+    <view class="form-item">
+      <view class="form-label">进价 (元) *</view>
+      <t-input
+        placeholder="请输入进价"
+        type="digit"
+        value="{{formData.costPrice}}"
+        bind:change="onCostPriceInput"
+      />
+    </view>
+
+    <!-- 售价 -->
+    <view class="form-item">
+      <view class="form-label">售价 (元) *</view>
+      <t-input
+        placeholder="请输入售价"
+        type="digit"
+        value="{{formData.salePrice}}"
+        bind:change="onSalePriceInput"
+      />
+    </view>
+
+    <!-- 系列选项 -->
+    <view class="form-item">
+      <view class="form-label">系列 * (至少选择一个)</view>
+      <t-checkbox-group value="{{formData.series}}" bind:change="onSeriesChange">
+        <t-checkbox wx:for="{{seriesOptions}}" wx:key="value" label="{{item.label}}" value="{{item.value}}" />
+      </t-checkbox-group>
+    </view>
+
+    <!-- 标签选项 -->
+    <view class="form-item">
+      <view class="form-label">标签 (可多选)</view>
+      <t-checkbox-group value="{{formData.tags}}" bind:change="onTagsChange">
+        <t-checkbox wx:for="{{tagOptions}}" wx:key="value" label="{{item.label}}" value="{{item.value}}" />
+      </t-checkbox-group>
+    </view>
+
+    <!-- 是否上架 -->
+    <view class="form-item">
+      <view class="form-label">是否上架 *</view>
+      <t-radio-group value="{{formData.isPutOnSale}}" bind:change="onSaleStatusChange">
+        <t-radio wx:for="{{saleStatusOptions}}" wx:key="value" label="{{item.label}}" value="{{item.value}}" />
+      </t-radio-group>
+    </view>
+
+    <!-- 商品图片 -->
+    <view class="form-item">
+      <view class="form-label">商品图片 * (最多9张)</view>
+      <view class="image-upload-area">
+        <!-- 已上传的图片 -->
+        <view class="image-list">
+          <view class="image-item" wx:for="{{uploadedImages}}" wx:key="index">
+            <image src="{{item}}" mode="aspectFill" class="preview-image" bind:tap="previewImage" data-url="{{item}}" />
+            <view class="delete-btn" bind:tap="deleteImage" data-index="{{index}}">
+              <t-icon name="close" size="32rpx" color="#fff" />
+            </view>
+          </view>
+
+          <!-- 上传按钮 -->
+          <view class="upload-btn" wx:if="{{uploadedImages.length < 9}}" bind:tap="chooseImage">
+            <t-icon name="add" size="64rpx" color="#999" />
+            <view class="upload-text">上传图片</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 效果视频二维码 -->
+    <view class="form-item">
+      <view class="form-label">效果视频二维码</view>
+      <view class="image-upload-area">
+        <!-- 已上传的二维码 -->
+        <view class="image-list" wx:if="{{uploadedVideoQrCode}}">
+          <view class="image-item">
+            <image src="{{uploadedVideoQrCode}}" mode="aspectFill" class="preview-image" bind:tap="previewVideoQrCode" />
+            <view class="delete-btn" bind:tap="deleteVideoQrCode">
+              <t-icon name="close" size="32rpx" color="#fff" />
+            </view>
+          </view>
+        </view>
+
+        <!-- 上传按钮 -->
+        <view class="image-list" wx:else>
+          <view class="upload-btn" bind:tap="chooseVideoQrCode">
+            <t-icon name="add" size="64rpx" color="#999" />
+            <view class="upload-text">上传二维码</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-btn-area">
+      <t-button theme="primary" size="large" bind:tap="submitForm" disabled="{{uploading}}">
+        提交录入
+      </t-button>
+    </view>
+  </view>
+</view>
+
+<t-toast id="t-toast" />

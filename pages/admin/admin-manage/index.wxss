@@ -1,0 +1,92 @@
+page {
+  background-color: #f5f5f5;
+}
+
+.container {
+  padding: 32rpx;
+}
+
+.header {
+  margin-bottom: 32rpx;
+}
+
+.add-btn {
+  width: 100%;
+}
+
+.admin-list {
+  background-color: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.admin-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.admin-item:last-child {
+  border-bottom: none;
+}
+
+.admin-info {
+  flex: 1;
+}
+
+.admin-phone {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.admin-name {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.delete-btn {
+  padding: 8rpx 24rpx;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 64rpx 0;
+}
+
+.empty-container {
+  padding: 128rpx 0;
+}
+
+/* 添加管理员对话框 */
+.dialog-content {
+  padding: 32rpx;
+}
+
+.dialog-input {
+  margin-bottom: 32rpx;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 32rpx;
+}
+
+.dialog-btn {
+  flex: 1;
+}
+
+.super-admin-tag {
+  margin-left: 16rpx;
+}

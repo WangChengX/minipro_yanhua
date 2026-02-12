@@ -1,0 +1,24 @@
+<!-- pages/admin/goods-manage.wxml -->
+<view class="goods-manage-page">
+  <view class="page-title">烟花管理</view>
+  
+  <view class="menu-list">
+    <t-cell-group>
+      <t-cell
+        wx:for="{{menuData}}"
+        wx:key="type"
+        title="{{item.title}}"
+        arrow
+        data-url="{{item.url}}"
+        data-type="{{item.type}}"
+        bordered="{{false}}"
+        bind:click="onClickCell"
+        t-class="menu-cell"
+      >
+        <t-icon name="{{item.icon}}" size="48rpx" slot="note" color="#FF5F15" />
+      </t-cell>
+    </t-cell-group>
+  </view>
+</view>
+
+<t-toast id="t-toast" />

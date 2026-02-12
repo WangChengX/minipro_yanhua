@@ -1,0 +1,97 @@
+<view class="person-info">
+  <t-cell-group>
+    <t-cell
+      title="头像"
+      center="{{true}}"
+      data-type="avatarUrl"
+      bind:click="onClickCell"
+      arrow
+      t-class-left="order-group__left"
+    >
+      <t-image slot="note" src="{{personInfo.avatarUrl}}" t-class="avatarUrl" mode="aspectFill" />
+    </t-cell>
+    <t-cell
+      title="昵称"
+      arrow
+      note="{{personInfo.nickName}}"
+      data-type="name"
+      bind:click="onClickCell"
+      t-class="t-cell-class"
+      t-class-left="order-group__left"
+    />
+    <t-cell
+      title="性别"
+      arrow
+      note="{{genderMap[personInfo.gender]}}"
+      data-type="gender"
+      bind:click="onClickCell"
+      t-class="t-cell-class"
+      t-class-left="order-group__left"
+    />
+    <t-cell
+      bordered="{{false}}"
+      title="管理员"
+      note="{{personInfo.phoneNumber ? personInfo.phoneNumber : '未登录'}}"
+      t-class="t-cell-class"
+      t-class-left="order-group__left">
+      <button
+      wx:if="{{!personInfo.phoneNumber}}"
+      slot="right-icon"
+      bind:tap="openAdminLogin"
+      class="phone-auth-btn"
+      type="primary"
+      size="mini"
+      >管理员登录</button>
+
+    </t-cell>
+  </t-cell-group>
+</view>
+<view class="person-info__wrapper">
+  <view class="person-info__btn" bind:tap="openUnbindConfirm"> 切换账号登录 </view>
+</view>
+<t-select-picker
+  show="{{typeVisible}}"
+  picker-options="{{pickerOptions}}"
+  title="选择性别"
+  value="{{personInfo.gender}}"
+  bind:confirm="onConfirm"
+  bind:close="onClose"
+/>
+<t-dialog
+  visible="{{showUnbindConfirm}}"
+  title="切换账号"
+  content="切换账号后需要重新授权登录,确定要切换吗?"
+  confirm-btn="确定"
+  cancel-btn="取消"
+  button-layout="horizontal"
+  bind:confirm="confirmUnbind"
+  bind:cancel="cancelUnbind"
+/>
+<t-dialog
+  visible="{{showAdminLogin}}"
+  title="管理员登录"
+  confirm-btn="登录"
+  cancel-btn="取消"
+  bind:confirm="adminLogin"
+  bind:cancel="closeAdminLogin"
+>
+  <view slot="content" class="admin-login-content">
+    <view class="input-row">
+      <t-input
+        placeholder="请输入管理员账号"
+        value="{{adminAccount}}"
+        bind:change="onAccountInput"
+      />
+    </view>
+
+    <view class="input-row">
+      <t-input
+        placeholder="请输入密码"
+        type="password"
+        value="{{adminPassword}}"
+        bind:change="onPasswordInput"
+      />
+    </view>
+  </view>
+</t-dialog>
+<t-toast id="t-toast" />

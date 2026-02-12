@@ -1,0 +1,9 @@
+{
+  "name": "batchImportGoods",
+  "version": "1.0.0",
+  "description": "批量导入商品数据",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

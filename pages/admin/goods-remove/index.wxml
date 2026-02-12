@@ -1,0 +1,53 @@
+<view class="goods-remove-page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <t-search
+      placeholder="搜索商品名称"
+      bind:change="onSearch"
+    />
+  </view>
+
+  <!-- 批量操作按钮 -->
+  <view class="toolbar">
+    <t-button theme="danger" size="medium" bind:tap="batchRemove">
+      批量下架 ({{selectedIds.length}})
+    </t-button>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="goods-list">
+    <checkbox-group bindchange="onCheckboxChange">
+      <view class="goods-item" wx:for="{{goodsList}}" wx:key="_id">
+        <checkbox value="{{item._id}}" />
+
+        <image class="goods-image" src="{{item.primaryImage}}" mode="aspectFill" />
+
+        <view class="goods-info">
+          <text class="goods-title">{{item.title}}</text>
+          <view class="goods-price">
+            <text class="price">¥{{item.price / 100}}</text>
+          </view>
+        </view>
+
+        <view class="goods-actions">
+          <t-button
+            size="small"
+            theme="danger"
+            bind:tap="removeGoods"
+            data-id="{{item._id}}"
+            data-title="{{item.title}}"
+          >
+            下架
+          </t-button>
+        </view>
+      </view>
+    </checkbox-group>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{goodsList.length === 0 && !loading}}">
+    <text>暂无已上架的商品</text>
+  </view>
+</view>
+
+<t-toast id="t-toast" />

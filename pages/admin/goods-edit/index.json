@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "烟花信息修改",
+  "usingComponents": {
+    "t-search": "tdesign-miniprogram/search/search",
+    "t-button": "tdesign-miniprogram/button/button",
+    "t-toast": "tdesign-miniprogram/toast/toast"
+  }
+}

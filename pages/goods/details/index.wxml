@@ -1,0 +1,30 @@
+<view class="goods-detail-page">
+  <view class="goods-head">
+    <t-swiper wx:if="{{details.images.length > 0}}" height="750rpx" current="{{current}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" navigation="{{navigation}}" list="{{details.images}}"></t-swiper>
+    <view class="goods-info">
+
+      <view wx:if="{{activityList.length > 0}}" class="goods-activity" bindtap="showPromotionPopup">
+        <view class="tags-container">
+          <view wx:for="{{activityList}}" data-promotionId="{{item.promotionId}}" wx:key="index" wx:if="{{index<4}}">
+            <view class="goods-activity-tag">{{item.tag}}</view>
+          </view>
+        </view>
+        <view class="activity-show">
+          <view class="activity-show-text">领劵</view>
+          <t-icon name="chevron-right" size="42rpx" />
+        </view>
+      </view>
+      <view class="goods-title">
+        <view class="goods-name">{{details.title}}</view>
+
+      </view>
+
+    </view>
+
+
+  </view>
+
+
+
+  <promotion-popup list="{{list}}" bind:closePromotionPopup="closePromotionPopup" show="{{isShowPromotionPop}}" bind:promotionChange="promotionChange" />
+</view>

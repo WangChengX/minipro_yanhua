@@ -1,0 +1,108 @@
+:host {
+  background-color: #f5f5f5;
+}
+page view {
+  box-sizing: border-box;
+}
+.person-info {
+  padding-top: 20rpx;
+}
+
+.person-info__btn {
+  width: 100%;
+  border: 2rpx solid #ddd;
+  border-radius: 48rpx;
+  padding: 18rpx 0;
+  display: flex;
+  align-self: center;
+  justify-content: center;
+}
+.person-info__wrapper {
+  width: 100%;
+  padding: 0 32rpx;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 20rpx);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.avatarUrl {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50% !important;
+  overflow: hidden;
+}
+
+.t-class-confirm {
+  color: #fa550f !important;
+}
+
+.person-info .order-group__left {
+  margin-right: 0;
+}
+.person-info .t-cell-class {
+  height: 112rpx;
+}
+/* 统一设置 dialog 按钮颜色 */
+.t-dialog__button {
+  color: #0052d9 !important;
+}
+.phone-login-content {
+  padding: 20rpx;
+}
+
+.input-row {
+  margin-bottom: 20rpx;
+}
+
+.code-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.code-input {
+  flex: 1;
+}
+
+.send-code-btn {
+  flex-shrink: 0;
+  min-width: 180rpx;
+}
+
+/* 手机号登录弹窗样式 */
+.phone-login-content {
+  padding: 20rpx;
+}
+
+.input-row {
+  margin-bottom: 20rpx;
+}
+
+.code-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.code-input {
+  flex: 1;
+}
+
+.send-code-btn {
+  flex-shrink: 0;
+  min-width: 180rpx;
+}
+
+/* 管理员登录弹窗样式 */
+.admin-login-content {
+  padding: 20rpx;
+}
+
+.admin-login-content .input-row {
+  margin-bottom: 20rpx;
+}
+
+.admin-login-content .input-row:last-child {
+  margin-bottom: 0;
+}

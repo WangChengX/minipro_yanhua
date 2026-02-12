@@ -1,0 +1,46 @@
+<view class="goods-edit-page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <t-search
+      placeholder="搜索商品名称"
+      bind:change="onSearch"
+    />
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="goods-list">
+    <view class="goods-item" wx:for="{{goodsList}}" wx:key="_id">
+      <image class="goods-image" src="{{item.primaryImage}}" mode="aspectFill" />
+
+      <view class="goods-info">
+        <text class="goods-title">{{item.title}}</text>
+        <view class="goods-price">
+          <text class="price">¥{{item.price / 100}}</text>
+        </view>
+        <view class="goods-status">
+          <text class="status {{item.isPutOnSale ? 'on-sale' : 'off-sale'}}">
+            {{item.isPutOnSale ? '已上架' : '已下架'}}
+          </text>
+        </view>
+      </view>
+
+      <view class="goods-actions">
+        <t-button
+          size="small"
+          theme="primary"
+          bind:tap="editGoods"
+          data-id="{{item._id}}"
+        >
+          编辑
+        </t-button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{goodsList.length === 0 && !loading}}">
+    <text>暂无商品数据</text>
+  </view>
+</view>
+
+<t-toast id="t-toast" />
